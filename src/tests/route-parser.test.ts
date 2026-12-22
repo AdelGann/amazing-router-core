@@ -32,6 +32,7 @@ describe("RouteBuilder - Tree Assembly", () => {
     logger.info(JSON.stringify(tree, null, 2));
     assert.equal(tree.length, 1);
     assert.equal(tree[0].path, "/");
+    assert.equal(tree[0].id, "root");
 
     assert.equal(tree[0].children?.length, 2);
 

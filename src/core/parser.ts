@@ -136,9 +136,13 @@ export default class RouteParser {
    * @returns A kebab-case string ID.
    */
   private generateRouteId(webPath: string): string {
-    return webPath
+    const id = webPath
       .split(/[^a-zA-Z0-9]+/)
       .filter(Boolean)
       .join("-");
+
+    // React Router requires a truthy route id to resolve error boundaries.
+    // The root path "/" would otherwise produce an empty string.
+    return id || "root";
   }
 }
